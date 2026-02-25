@@ -63,22 +63,9 @@ The skill searches in this order, using the first source that yields results:
 
 ## Output example
 
-```
-MyApp / Design System          [42 tokens]
-─────────────────────────────────────────
-COLORS
-  ■ #17347c  ■ #1e4799  ★■ #2557d6  ...
+Generated page for a fictional project (Acme UI): colors, typography, radius, and component variants in one self-contained HTML file.
 
-TYPOGRAPHY
-  Heading 1   32px · 700 · -0.02em
-  Body        16px · 400 · 0em
-
-BORDER RADIUS
-  sm  □ 4px    md  □ 8px    lg  □ 16px
-
-COMPONENTS
-  [Primary]  [Secondary]  [Ghost]  [Danger]
-```
+![Design system sample](design-system-sample.png)
 
 ## License
 
