@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Generated output (don't commit example outputs)
+design-system.html
