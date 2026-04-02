@@ -7,6 +7,10 @@ description: Generate a standalone design-system.html file that visually documen
 
 Generate a standalone `design-system.html` file that visually documents the project's design tokens and UI components. All HTML must be self-contained — no build step required, openable by double-clicking.
 
+## Execution strategy
+
+Delegate the entire task to a `general-purpose` agent. Pass it all steps below as the prompt. This keeps all file reading and HTML generation out of the main context window. Only the final file path is returned.
+
 ## Step 1 — Discover design tokens
 
 Search the project for design tokens in this priority order:
@@ -28,18 +32,22 @@ Look for:
 
 ## Step 3 — Discover components
 
-Scan component files (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`) for:
+If the CSS file already defines component utility classes (e.g. `.btn-primary`, `.panel-surface`, `.notice-*`), derive all component variants from those class definitions only — do not read `.tsx` / `.jsx` files.
+
+Only scan component files (`.tsx`, `.jsx`, `.vue`, `.svelte`) if no component utility classes exist in the CSS, looking for:
 - Button variants (primary, secondary, ghost, danger, etc.)
 - Input/form field styles
 - Badge and chip patterns
 - Card patterns
 - Navigation or header components
 
-## Step 4 — Determine output path
+## Step 4 — Determine output path and write strategy
 
 - If a `public/` folder exists → `public/design-system.html`
 - If a `static/` folder exists → `static/design-system.html`
 - Otherwise → `design-system.html` in the project root
+
+Write the file using the Bash tool with a heredoc (`cat > path <<'HTMLEOF' ... HTMLEOF`) to avoid reading any existing file into context first.
 
 ## Step 5 — Generate the HTML file
 
